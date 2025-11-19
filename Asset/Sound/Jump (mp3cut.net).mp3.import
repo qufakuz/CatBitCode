@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djko5k3mshm5j"
+path="res://.godot/imported/Jump (mp3cut.net).mp3-951ff15cff6fdb71ea05ec2e1a2b63ba.mp3str"
+
+[deps]
+
+source_file="res://Asset/Sound/Jump (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/Jump (mp3cut.net).mp3-951ff15cff6fdb71ea05ec2e1a2b63ba.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

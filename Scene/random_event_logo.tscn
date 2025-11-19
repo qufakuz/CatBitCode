@@ -1,0 +1,197 @@
+[gd_scene load_steps=17 format=3 uid="uid://b1gkg75pt8fau"]
+
+[ext_resource type="Texture2D" uid="uid://s73n6k50f3pw" path="res://Asset/RandomEventPic/2x baru .png" id="1_xd52j"]
+[ext_resource type="Texture2D" uid="uid://ohgabvbk04kw" path="res://Asset/RandomEventPic/Banyak Pillar.png" id="2_xd52j"]
+[ext_resource type="Texture2D" uid="uid://dljngc3hyr3mv" path="res://Asset/RandomEventPic/Bonus Score.png" id="3_gea1m"]
+[ext_resource type="Texture2D" uid="uid://1usyomrmrt0t" path="res://Asset/RandomEventPic/grav 2x .png" id="6_o40r7"]
+[ext_resource type="Texture2D" uid="uid://bym7yj5kx3mry" path="res://Asset/RandomEventPic/Grav Terbalik.png" id="7_htx2v"]
+[ext_resource type="Texture2D" uid="uid://fuc30xbk6blr" path="res://Asset/RandomEventPic/Kabut.png" id="8_argte"]
+[ext_resource type="Texture2D" uid="uid://bm3pt13gp0us0" path="res://Asset/RandomEventPic/Delay-baru.png" id="8_xd52j"]
+[ext_resource type="Texture2D" uid="uid://c2dyhwh6mkmra" path="res://Asset/RandomEventPic/Kucing besar.png" id="9_qvojs"]
+[ext_resource type="Texture2D" uid="uid://b6nh3rqotyi3" path="res://Asset/RandomEventPic/Kucing Ghost.png" id="10_kygm7"]
+[ext_resource type="Texture2D" uid="uid://ciybn7nhjbx8h" path="res://Asset/RandomEventPic/Kucing kecil.png" id="11_orhe7"]
+[ext_resource type="Texture2D" uid="uid://ba64uogqw7i33" path="res://Asset/RandomEventPic/Kura-kura.png" id="12_y8ard"]
+[ext_resource type="Texture2D" uid="uid://cvtkqf0uvuovo" path="res://Asset/RandomEventPic/Mirroring.png" id="13_68cix"]
+[ext_resource type="Texture2D" uid="uid://bfq886ppfcpjq" path="res://Asset/RandomEventPic/Pillar cepat.png" id="14_6akrc"]
+[ext_resource type="Texture2D" uid="uid://5xpmiwnuqw5h" path="res://Asset/RandomEventPic/Glitch.png" id="14_gea1m"]
+[ext_resource type="Texture2D" uid="uid://fh2l48hwqyf4" path="res://Asset/RandomEventPic/UIIAU.png" id="15_2bgoq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iwcl5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xd52j")
+}],
+"loop": false,
+"name": &"2x",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xd52j")
+}],
+"loop": false,
+"name": &"BanyakPilar",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gea1m")
+}],
+"loop": false,
+"name": &"BonusScore",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_6akrc")
+}],
+"loop": true,
+"name": &"FastPipe",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_argte")
+}],
+"loop": false,
+"name": &"Fog",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_kygm7")
+}],
+"loop": false,
+"name": &"Ghost",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_gea1m")
+}],
+"loop": true,
+"name": &"Glitch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_o40r7")
+}],
+"loop": false,
+"name": &"Gravity2x",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_xd52j")
+}],
+"loop": false,
+"name": &"InputDelay",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_68cix")
+}],
+"loop": true,
+"name": &"Mirror",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xd52j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xd52j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gea1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_o40r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_htx2v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_argte")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qvojs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kygm7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_orhe7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_y8ard")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_68cix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6akrc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xd52j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_gea1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2bgoq")
+}],
+"loop": true,
+"name": &"RandomEvent",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_htx2v")
+}],
+"loop": false,
+"name": &"ReverseGravity",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_qvojs")
+}],
+"loop": false,
+"name": &"Size2x",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_orhe7")
+}],
+"loop": true,
+"name": &"SizeHalf",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_y8ard")
+}],
+"loop": true,
+"name": &"SlowMode",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_2bgoq")
+}],
+"loop": true,
+"name": &"UIIAU",
+"speed": 5.0
+}]
+
+[node name="RandomEventLogo" type="CanvasLayer"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_iwcl5")
+animation = &"RandomEvent"
+speed_scale = 3.0

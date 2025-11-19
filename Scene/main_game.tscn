@@ -1,0 +1,377 @@
+[gd_scene load_steps=32 format=3 uid="uid://bn26vdyvnr3bo"]
+
+[ext_resource type="PackedScene" uid="uid://brfeey54lnyjy" path="res://Scene/bird.tscn" id="1_jv8gs"]
+[ext_resource type="Script" uid="uid://dbsg3yrmw5asu" path="res://Script/main_game.gd" id="1_vh4eo"]
+[ext_resource type="Script" uid="uid://btduvthoruv4v" path="res://Script/parallax_layer.gd" id="2_44mwd"]
+[ext_resource type="PackedScene" uid="uid://ck4jlxuj0qbjh" path="res://Scene/obstacle.tscn" id="2_ed23l"]
+[ext_resource type="Texture2D" uid="uid://k8pv8iwy7psv" path="res://Asset/Background Flappy Cat.png" id="2_htkpn"]
+[ext_resource type="Texture2D" uid="uid://b04mvdoctmnnx" path="res://Asset/4.png" id="3_1btii"]
+[ext_resource type="PackedScene" uid="uid://cb1owypo6vtgd" path="res://Scene/limit_bottom.tscn" id="6_qy5om"]
+[ext_resource type="PackedScene" uid="uid://7se2gy3nakiu" path="res://Scene/button.tscn" id="8_yxby3"]
+[ext_resource type="Shader" uid="uid://cypj1hihtfjek" path="res://Shader/main_game.gdshader" id="9_1bk83"]
+[ext_resource type="Texture2D" uid="uid://dqaf0g8by6uco" path="res://Asset/Button/Replay.png" id="9_wksce"]
+[ext_resource type="PackedScene" uid="uid://b1gkg75pt8fau" path="res://Scene/random_event_logo.tscn" id="10_moty0"]
+[ext_resource type="Script" uid="uid://baxkr6l0ijo82" path="res://Script/BtnHoverMainGame.gd" id="10_wksce"]
+[ext_resource type="Texture2D" uid="uid://bq3ve4gbsnl3" path="res://Asset/Button/Menu.png" id="11_aguk3"]
+[ext_resource type="Texture2D" uid="uid://d0o37qssw1gpv" path="res://Asset/Button/Resume.png" id="12_aokj6"]
+[ext_resource type="PackedScene" uid="uid://c2fubfgplnxms" path="res://Scene/sound_click.tscn" id="15_qqx7v"]
+[ext_resource type="PackedScene" uid="uid://brai6pw0i6psa" path="res://Scene/main_game_song.tscn" id="16_aokj6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wksce"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqx7v"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aokj6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Animation" id="Animation_yxby3"]
+resource_name = "Fog-In"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationFog/Fog:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1300, 409), Vector2(761, 409)]
+}
+
+[sub_resource type="Animation" id="Animation_moty0"]
+resource_name = "Fog-Out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationFog/Fog:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(761, 409), Vector2(1300, 409)]
+}
+
+[sub_resource type="Animation" id="Animation_1bk83"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationFog/Fog:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1300, 409)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_moty0"]
+_data = {
+&"Fog-In": SubResource("Animation_yxby3"),
+&"Fog-Out": SubResource("Animation_moty0"),
+&"RESET": SubResource("Animation_1bk83")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnq1h"]
+draw_center = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_moty0"]
+shader = ExtResource("9_1bk83")
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_rate = 0.2
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dybgj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qj7h1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjfp4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_de1d4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh738"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5s6a"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.225, 0.225, 0.225, 0.6)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="MainGame" type="Node2D"]
+script = ExtResource("1_vh4eo")
+obstacleScene = ExtResource("2_ed23l")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = -1
+
+[node name="Background" type="Sprite2D" parent="ParallaxBackground"]
+z_index = -2
+position = Vector2(575.49994, 324.655)
+scale = Vector2(0.60260415, 0.59878707)
+texture = ExtResource("2_htkpn")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+z_index = -1
+motion_mirroring = Vector2(1440, 0)
+script = ExtResource("2_44mwd")
+CLOUD_SPEED = -20.0
+
+[node name="Cloud" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(740, 333)
+scale = Vector2(2.5694444, 1.9506173)
+texture = ExtResource("3_1btii")
+
+[node name="Cat" parent="." instance=ExtResource("1_jv8gs")]
+position = Vector2(440, 333)
+
+[node name="Limit Bottom" parent="." instance=ExtResource("6_qy5om")]
+position = Vector2(472, 655)
+
+[node name="Obstacle Timer" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="Button" parent="." groups=["Obstacles"] instance=ExtResource("8_yxby3")]
+layer = 2
+
+[node name="RestartBtn" parent="Button" index="0"]
+offset_left = 500.0
+offset_top = 215.0
+offset_right = 2108.0
+offset_bottom = 1223.0
+scale = Vector2(0.1, 0.1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_wksce")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qqx7v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_aokj6")
+text = ""
+icon = ExtResource("9_wksce")
+script = ExtResource("10_wksce")
+
+[node name="EventTimer" type="Timer" parent="."]
+wait_time = 6.5
+ignore_time_scale = true
+
+[node name="EventRun" type="Timer" parent="EventTimer"]
+wait_time = 6.5
+ignore_time_scale = true
+
+[node name="InvisTimer" type="Timer" parent="EventTimer"]
+wait_time = 3.0
+
+[node name="AnimationFog" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_moty0")
+}
+
+[node name="Fog" type="Sprite2D" parent="AnimationFog"]
+z_index = 1
+position = Vector2(1300, 409)
+rotation = -0.64751714
+scale = Vector2(6.2723684, 2.7171729)
+texture = ExtResource("3_1btii")
+region_enabled = true
+region_rect = Rect2(142, 0, 186, 324)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(575.5, 324.655)
+ignore_rotation = false
+limit_left = -575
+limit_top = -325
+limit_right = 576
+limit_bottom = 325
+
+[node name="CanvasScore" type="CanvasLayer" parent="."]
+
+[node name="Score Label" type="Label" parent="CanvasScore"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -319.0
+offset_right = 95.0
+offset_bottom = -250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_qnq1h")
+text = "Score : "
+
+[node name="Glitchlayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Glitchlayer"]
+visible = false
+material = SubResource("ShaderMaterial_moty0")
+offset_right = 1152.0
+offset_bottom = 652.0
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+
+[node name="Resume" type="Button" parent="PauseMenu"]
+process_mode = 2
+visible = false
+offset_left = 500.0
+offset_top = 214.0
+offset_right = 2108.0
+offset_bottom = 1222.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_dybgj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qj7h1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tjfp4")
+icon = ExtResource("12_aokj6")
+script = ExtResource("10_wksce")
+
+[node name="Main Menu" type="Button" parent="PauseMenu"]
+process_mode = 3
+visible = false
+offset_left = 500.0
+offset_top = 352.0
+offset_right = 2108.0
+offset_bottom = 1360.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_de1d4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_eh738")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p5s6a")
+icon = ExtResource("11_aguk3")
+script = ExtResource("10_wksce")
+
+[node name="RandomEventLogo" parent="." instance=ExtResource("10_moty0")]
+scale = Vector2(0.1, 0.1)
+transform = Transform2D(0.1, 0, 0, 0.1, 0, 0)
+
+[node name="AnimatedSprite2D" parent="RandomEventLogo" index="0"]
+position = Vector2(972.5, 672.5)
+scale = Vector2(0.646875, 0.655)
+
+[node name="SoundClick" parent="." instance=ExtResource("15_qqx7v")]
+
+[node name="MainGameSong" parent="." instance=ExtResource("16_aokj6")]
+position = Vector2(353, 467)
+volume_db = -15.0
+autoplay = true
+
+[node name="PressSpace" type="Label" parent="."]
+offset_left = 39.0
+offset_top = 273.0
+offset_right = 204.0
+offset_bottom = 296.0
+text = "Press \"Space\" To Play"
+
+[connection signal="hit" from="Limit Bottom" to="." method="_on_limit_bottom_hit"]
+[connection signal="tree_entered" from="Limit Bottom" to="." method="_on_limit_bottom_tree_entered"]
+[connection signal="timeout" from="Obstacle Timer" to="." method="_on_obstacle_timer_timeout"]
+[connection signal="restart" from="Button" to="." method="_on_button_restart"]
+[connection signal="timeout" from="EventTimer" to="." method="_on_event_timer_timeout"]
+[connection signal="timeout" from="EventTimer/EventRun" to="." method="_on_event_run_timeout"]
+[connection signal="timeout" from="EventTimer/InvisTimer" to="." method="_on_invis_timer_timeout"]
+[connection signal="pressed" from="PauseMenu/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/Main Menu" to="." method="_on_main_menu_pressed"]
+
+[editable path="Cat"]
+[editable path="Limit Bottom"]
+[editable path="Button"]
+[editable path="RandomEventLogo"]

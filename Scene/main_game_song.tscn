@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://brai6pw0i6psa"]
+
+[ext_resource type="AudioStream" uid="uid://7wk3lr2c23qo" path="res://Asset/Sound/Main Game Song.mp3" id="1_14qj7"]
+
+[node name="MainGameSong" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_14qj7")

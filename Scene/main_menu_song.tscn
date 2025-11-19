@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqaqj47afd7wq"]
+
+[ext_resource type="AudioStream" uid="uid://dxarg58o65fko" path="res://Asset/Sound/Main Menu Song.mp3" id="1_urtos"]
+
+[node name="MainMenuSong" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_urtos")
+volume_db = -15.0
+autoplay = true

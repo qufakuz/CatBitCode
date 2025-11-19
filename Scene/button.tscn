@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://7se2gy3nakiu"]
+
+[ext_resource type="Script" uid="uid://cetyec7ape0eo" path="res://Script/button.gd" id="1_gwfd0"]
+
+[node name="Button" type="CanvasLayer"]
+script = ExtResource("1_gwfd0")
+
+[node name="RestartBtn" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[connection signal="pressed" from="RestartBtn" to="." method="_on_restart_btn_pressed"]

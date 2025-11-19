@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://ck4jlxuj0qbjh"]
+
+[ext_resource type="Script" uid="uid://dion2m2653540" path="res://Script/obstacle.gd" id="1_xod6l"]
+[ext_resource type="Texture2D" uid="uid://ba16hi21tnmjp" path="res://Asset/1762588984575.png" id="2_8vl0u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lox04"]
+radius = 91.0
+height = 430.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bqaj"]
+size = Vector2(241, 1518.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v8s7s"]
+radius = 98.0
+height = 390.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnkpb"]
+size = Vector2(237, 1485.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xod6l"]
+size = Vector2(90, 806.6666)
+
+[node name="Obstacle" type="Area2D" groups=["obstacles"]]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_xod6l")
+
+[node name="Upper" type="Sprite2D" parent="."]
+position = Vector2(0, -1300)
+texture = ExtResource("2_8vl0u")
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 118.09784, 564.0376, 1763.6338)
+
+[node name="UjungUpper" type="CollisionShape2D" parent="."]
+position = Vector2(-6, -548)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_lox04")
+
+[node name="BodyUpper" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -1406.75)
+shape = SubResource("RectangleShape2D_2bqaj")
+
+[node name="Lower" type="Sprite2D" parent="."]
+position = Vector2(0, 1300)
+texture = ExtResource("2_8vl0u")
+region_enabled = true
+region_rect = Rect2(30.706543, 132.89105, 492.00085, 1763.634)
+
+[node name="UjungLower" type="CollisionShape2D" parent="."]
+position = Vector2(0, 541)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_v8s7s")
+
+[node name="BodyLower" type="CollisionShape2D" parent="."]
+position = Vector2(2.5, 1394.25)
+shape = SubResource("RectangleShape2D_tnkpb")
+
+[node name="ScoreArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea"]
+position = Vector2(88.33333, -10)
+shape = SubResource("RectangleShape2D_xod6l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
